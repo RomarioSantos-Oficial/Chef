@@ -1,0 +1,153 @@
+{
+  "_comentario": "Copie para config.json e ajuste. Valores de estratégia abaixo são um EXEMPLO (corrida de 35 min, pace 1:50.3); troque pelos seus números de cada pista/carro.",
+  "alertas": {
+    "aproximacao_s_por_volta": 0.3,
+    "avisar_pit_marcado": true,
+    "gap_abaixo_s": 2.0,
+    "gap_acima_s": 10.0
+  },
+  "alertas_condicao": {
+    "_comentario": "Limites de dano/condição do carro. Ajuste por carro/classe; só alerta sobre o que a fonte expõe.",
+    "combustivel_voltas_abaixo": 3,
+    "dano_acima_pct": 20,
+    "desgaste_acima_pct": 70,
+    "energia_voltas_abaixo": 3,
+    "freio_temp_max_c": 750,
+    "motor_agua_max_c": 110,
+    "motor_oleo_max_c": 135,
+    "pneu_temp_max_c": 115,
+    "pneu_temp_min_c": 70
+  },
+  "alertas_voz": {
+    "_comentario": "Alertas estilo engenheiro/spotter. Grupo false desliga o grupo inteiro (pneus: travamento, pneu frio/quente, desgaste; sessao: volta de formação, largada, última volta). Config antigo sem esta seção (ou sem os grupos novos) usa estes padrões: grupo ausente vale ligado. Cooldown: repetição do mesmo alerta só depois desse tempo, salvo piora de severidade. por_grupo sobrescreve o cooldown da prioridade naquele grupo.",
+    "habilitado": true,
+    "grupos": {
+      "bandeiras": true,
+      "clima": true,
+      "combustivel_energia": true,
+      "danos_condicao": true,
+      "gap_posicao": true,
+      "marcado": true,
+      "multiclasse": true,
+      "penalidades": true,
+      "pit": true,
+      "pneus": true,
+      "sessao": true,
+      "spotter": true,
+      "tempos_ritmo": true,
+      "limites_pista": true
+    },
+    "cooldowns_s": {
+      "critico": 15,
+      "importante": 45,
+      "info": 120,
+      "por_grupo": {
+        "spotter": 4
+      }
+    },
+    "limiares": {
+      "_comentario": "setor_lento_acima_s: avisa setor acima da sua melhor marca do setor por mais que isso (s). travamento_*: só avisa travamento de pneu com velocidade mínima (km/h), pedal de freio mínimo (0 a 1) e escorregamento mínimo da roda (fração) — os três juntos, para não avisar em manobra lenta nem com freio leve; só funciona se a fonte expuser velocidade da roda/escorregamento.",
+      "bateria_abaixo_pct": 20,
+      "gap_perto_s": 1.0,
+      "gap_tras_aproximando_s": 2.0,
+      "multiclasse_gap_s": 3.0,
+      "setor_lento_acima_s": 0.25,
+      "travamento_escorregamento_min": 0.65,
+      "travamento_freio_min": 0.25,
+      "travamento_velocidade_min_kmh": 40,
+      "volta_lenta_acima_s": 2.0,
+      "limites_pista_restantes_alerta": 1
+    },
+    "so_criticos_interrompem": true,
+    "spotter": {
+      "_comentario": "Carro ao lado: lateral entre lateral_min_m e lateral_max_m, longitudinal até longitudinal_max_m. Só funciona se a fonte expuser posição relativa; senão fica nao_disponivel.",
+      "habilitado": true,
+      "lateral_max_m": 4.5,
+      "lateral_min_m": 0.8,
+      "longitudinal_max_m": 5.5
+    },
+    "suprimir_info_apos_critico_ou_importante_s": 20
+  },
+  "estrategia": {
+    "consumo_l_por_volta": 3.3,
+    "duracao_min": 35,
+    "fuel_ratio": 0.8,
+    "pace_lider_s": null,
+    "pace_s": 110.3,
+    "reserva_voltas": 1,
+    "ve_por_volta_pct": 4.0,
+    "volta_formacao": true
+  },
+  "fontes": {
+    "_comentario": "pyLMUSharedMemory vem na copia local vendor/ deste pacote (MIT); caminho_vendor null usa a copia local. Requer Enable Plugins ON no jogo. A leitura da memoria e do coletor principal; aqui so valida o import.",
+    "caminho_vendor": null,
+    "resumo_caminho": null,
+    "usar_pyLMUSharedMemory": true
+  },
+  "jogador_marcado": {
+    "nome": "Piloto Marcado",
+    "numero": null
+  },
+  "piloto": {
+    "_comentario": "apelido = como você quer ser chamado pelo engenheiro (opcional; painel > Configurações > Piloto). Tem prioridade sobre o nome capturado automaticamente do player no jogo (standings/memória compartilhada via resumo.json). Vazio/null = usa o nome do jogo; sem nome capturado e sem apelido, as falas vão sem nome, sem inventar. O apelido nunca é usado para procurar seu carro nos standings.",
+    "apelido": null
+  },
+  "_piloto_nome_legado": "piloto_nome abaixo é o campo antigo (nome no jogo digitado à mão): hoje o nome é capturado da sessão automaticamente e ele só entra como reserva se a sessão não expuser nome nenhum. Pode deixar como está.",
+  "piloto_nome": "Seu Nome no Jogo",
+  "voz": {
+    "_comentario": "Voz da resposta e dos alertas. motor sapi usa a voz já instalada no Windows (voz_nome null = padrão; liste com: python ligacao.py --listar-vozes). velocidade -10..10, volume 0..100. piper é opcional: informe piper_executavel e piper_modelo (.onnx); sem eles cai para SAPI. motor nenhum desliga a fala. alertas_pre_gravados true toca áudio pronto de audios/, sem esperar gerar voz. alertas_voz escolhe a voz dos alertas pré-gravados: noelle (padrão, feminina, audios/noelle/), masculina (audios/masculina/) ou local (voz do PC). Trocar troca o banco gravado INTEIRO, sem misturar: só o banco escolhido toca, e frase que faltar nele cai para a voz local, nunca para a outra voz gravada. Se o banco escolhido não existir/estiver vazio (sem manifesto.json com áudios), cai para a voz local e isso fica declarado (painel e ligacao_status.json: voz_alertas local + voz_alertas_aviso). Também dá pelo painel: Configurações > Voz dos alertas pré-gravados (Noelle (feminina) / Masculina / Voz do PC (local)). velocidade padrão 2 (um pouco mais rápida); quem já tem config.json com 0 mantém o dele até mudar no painel.",
+    "motor": "sapi",
+    "voz_nome": null,
+    "velocidade": 2,
+    "volume": 100,
+    "piper_executavel": null,
+    "piper_modelo": null,
+    "nome_para_chamar": "Engenheiro",
+    "responder_falando": true,
+    "alertas_criticos_podem_interromper": true,
+    "alertas_pre_gravados": true,
+    "alertas_voz": "noelle",
+    "banco_externo_pasta": null,
+    "banco_externo_prioridade": "antes",
+    "_banco_externo_como_usar": "Banco externo de vozes (opcional): um pacote de áudios de alerta já gravados, ex. vindo de um link do Google Drive. O programa NÃO acessa o Drive nem baixa nada: você abre o link que recebeu, baixa o arquivo/pasta, extrai o zip (se vier zipado) numa pasta local e aponta banco_externo_pasta para a pasta que contém os áudios (caminho local, ex. C:\\PitWall\\banco-de-vozes; null = não usar). Também dá pelo painel: Configurações > Banco externo de vozes. banco_externo_prioridade antes (padrão quando a pasta está configurada) = externo, depois a voz escolhida em alertas_voz, depois voz local; depois = voz escolhida, externo, local. Pasta inexistente/vazia é ignorada e cai para a voz escolhida/local. Sem banco externo (null), é só a voz escolhida + local, sem misturar noelle/masculina. Formatos aceitos: .wav, .mp3, .m4a e .wma. Como os áudios são achados, nesta ordem: 1) manifesto.json opcional na pasta (mesmos formatos dos bancos gravados: id ou texto da frase -> arquivo, ver _banco_externo_manifesto_exemplo abaixo; o manifesto de verdade fica DENTRO da pasta do banco, com esse nome); 2) arquivo nomeado pelo id do alerta, ex. spotter_esquerda.wav ou spotter_esquerda.mp3 (na pasta ou numa subpasta dela); 3) arquivo nomeado pelo slug da frase (sem acento/pontuação, hífens), ex. carro-do-seu-lado-esquerdo-segura-a-linha.mp3 (underscore no lugar do hífen também vale). Frase dinâmica com nome de jogador sem áudio completo toca a frase genérica sem nome nesse mesmo banco antes de cair para o próximo; nunca mistura vozes no meio da frase.",
+    "_banco_externo_manifesto_exemplo": {
+      "_comentario": "Exemplo do manifesto.json que pode ficar dentro da pasta do banco externo (este bloco aqui é só documentação, não é lido pelo programa). Chave = id do alerta ou texto exato da frase/trecho; valor = arquivo dentro da pasta (pode ter subpasta, ex. alertas/spotter_esquerda.mp3).",
+      "frases": {
+        "spotter_esquerda": "spotter_esquerda.mp3",
+        "bandeira_amarela": "alertas/bandeira_amarela.wav",
+        "Carro do seu lado direito. Segura a linha.": "direita.mp3"
+      }
+    }
+  },
+  "ligacao": {
+    "_comentario": "Ligação por voz push-to-talk em segundo plano: o botão resolve a ligação daquela pergunta. modo_botao: segurar (apertou abre o microfone, soltou fecha/envia e encerra a pergunta) ou alternar (aperta abre, aperta de novo fecha/envia e encerra a conversa daquela pergunta, salvando o contexto em sessoes/). confirmacao_ok true (padrão) fala um 'OK' curto ao abrir o microfone e ao enviar/encerrar, antes da resposta e sem repetir; som_confirmacao liga/desliga o bip curto, independente do OK (bip+OK, só bip, só OK ou silêncio). modo_ia é a IA/modelo que você usa: ponte = seu agente externo lê ponte/pergunta.txt e responde em ponte/resposta.txt (o modelo é o desse agente; o campo ollama não se aplica), ollama = modelo local que você escolher/baixar no Ollama (escreva o nome em ollama.modelo, padrão qwen3:8b, e a URL em ollama.url; painel Configurações tem os campos Modo de IA, Modelo Ollama e URL Ollama), alertas = só alertas falados. O modo/modelo ativo fica em ligacao_status.json (modo_ia/modelo_ia) e no registro da sessão, sem segredo. botao.tipo teclado usa tecla (F9, V, CTRL_DIREITO...); controle usa controle_id 0-15 e controle_botao 1-32 (volante/PS5 como joystick do Windows). Para escolher apertando: painel > Configurações > Escolher botão da ligação, aperte a tecla ou o botão do volante/controle/PS5 em até 15 s (Esc ou Cancelar captura desiste) e ele salva sozinho aqui em ligacao.botao, mostrando o que salvou (ex.: Tecla F9 / Controle 0, botão 5); os campos manuais continuam valendo. A captura só escuta com o painel aberto e depois do clique. boas_vindas true fala 'Seja bem-vindo ao PitWall, seu melhor engenheiro do automobilismo virtual' uma vez ao ligar (pré-gravada na voz configurada; abrir só o painel não fala, religar com heartbeat fresco não repete). STT local opcional: pip install faster-whisper sounddevice; sem isso a pergunta entra por texto na ponte.",
+    "habilitada": true,
+    "modo_ia": "ponte",
+    "modo_botao": "segurar",
+    "botao": {
+      "tipo": "teclado",
+      "tecla": "F9",
+      "controle_id": 0,
+      "controle_botao": 1
+    },
+    "som_confirmacao": true,
+    "confirmacao_ok": true,
+    "alertas_automaticos": true,
+    "boas_vindas": true,
+    "timeout_resposta_s": 60,
+    "ollama": {
+      "url": "http://127.0.0.1:11434",
+      "modelo": "qwen3:8b"
+    },
+    "stt": {
+      "habilitado": true,
+      "modelo": "small",
+      "idioma": "pt"
+    },
+    "retomar_contexto": true
+  },
+  "iniciar": {
+    "_comentario": "Um clique em ../iniciar.pyw liga coletor + engenheiro + ligação por voz e abre o painel. abrir_painel false = liga tudo sem abrir a janela. Não clique em iniciar durante a corrida: o painel abriria na frente do jogo. ../parar.pyw desliga tudo e salva o contexto.",
+    "abrir_painel": true
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "coletado_em": "2026-12-20T10:51:24+00:00",
+  "idade_s": 0.0,
+  "jogo_acessivel": true,
+  "motivo": null,
+  "sessao": "Corrida",
+  "pista": "Pista Exemplo",
+  "fase": "corrida",
+  "tempo_restante_s": 1200.0,
+  "piloto": {
+    "nome": "Piloto Exemplo",
+    "nome_capturado": "Piloto Exemplo",
+    "apelido": null,
+    "nome_exibicao": "Piloto Exemplo",
+    "origem": "jogo",
+    "fonte_captura": "resumo",
+    "posicao": 5,
+    "classe": "Hypercar",
+    "carro": "Carro Exemplo",
+    "nos_boxes": false,
+    "volta": 12,
+    "melhor_volta_s": 110.3,
+    "ritmo": {
+      "media_s": 110.5,
+      "mediana_s": 110.45,
+      "melhor_s": 110.3,
+      "quantidade": 4
+    }
+  },
+  "gap_frente": {
+    "gap_s": 1.1999999999999993,
+    "carro": "Piloto Marcado"
+  },
+  "gap_tras": {
+    "gap_s": 1.8000000000000007,
+    "carro": "Atrás Exemplo"
+  },
+  "tendencia": {
+    "gap_frente": {
+      "s_por_volta": null,
+      "voltas_para_alcancar": null,
+      "classificacao": "sem dados",
+      "amostras": 1,
+      "gap_atual_s": 1.1999999999999993
+    },
+    "gap_tras": {
+      "s_por_volta": null,
+      "voltas_para_alcancar": null,
+      "classificacao": "sem dados",
+      "amostras": 1,
+      "gap_atual_s": 1.8000000000000007
+    },
+    "gap_marcado": {
+      "s_por_volta": -0.4,
+      "voltas_para_alcancar": 3.0,
+      "classificacao": "aproximando",
+      "amostras": 3,
+      "gap_atual_s": 1.1999999999999993
+    }
+  },
+  "combustivel": {
+    "litros": 45.0,
+    "fracao_tanque": 0.45,
+    "consumo_l_por_volta": 3.3,
+    "voltas_restantes": 13.6
+  },
+  "energia_virtual": {
+    "fracao": 0.55,
+    "pct": 55.0,
+    "consumo_por_volta": 0.04,
+    "voltas_restantes": 13.8
+  },
+  "estado_carro": {
+    "dano": {
+      "disponivel": true,
+      "por_parte_pct": {
+        "dianteira": 5.0,
+        "traseira": 0.0
+      },
+      "maximo_pct": 5.0,
+      "motivo": null
+    },
+    "pneus": {
+      "disponivel": true,
+      "por_roda": {
+        "dianteiro_esquerdo": {
+          "temperatura_c": 98.0,
+          "desgaste_pct": 35.0,
+          "pressao": 165.0,
+          "composto": "médio"
+        },
+        "dianteiro_direito": {
+          "temperatura_c": 102.0,
+          "desgaste_pct": 38.0,
+          "pressao": 166.0,
+          "composto": "médio"
+        },
+        "traseiro_esquerdo": {
+          "temperatura_c": 95.0,
+          "desgaste_pct": 30.0,
+          "pressao": 160.0,
+          "composto": "médio"
+        },
+        "traseiro_direito": {
+          "temperatura_c": 97.0,
+          "desgaste_pct": 33.0,
+          "pressao": 161.0,
+          "composto": "médio"
+        }
+      },
+      "motivo": null
+    },
+    "freios": {
+      "disponivel": true,
+      "temperatura_max_c": 640.0,
+      "por_roda_c": {
+        "dianteiro_esquerdo": 620.0,
+        "dianteiro_direito": 640.0,
+        "traseiro_esquerdo": 540.0,
+        "traseiro_direito": 555.0
+      },
+      "motivo": null
+    },
+    "motor": {
+      "disponivel": true,
+      "temperatura_agua_c": 92.0,
+      "temperatura_oleo_c": 118.0,
+      "motivo": null
+    },
+    "bateria": {
+      "disponivel": true,
+      "carga_pct": 78.0,
+      "motivo": null
+    },
+    "combustivel": {
+      "litros": 45.0,
+      "fracao_tanque": 0.45,
+      "consumo_l_por_volta": 3.3,
+      "voltas_restantes": 13.6
+    },
+    "energia_virtual": {
+      "fracao": 0.55,
+      "pct": 55.0,
+      "consumo_por_volta": 0.04,
+      "voltas_restantes": 13.8
+    }
+  },
+  "estrategia": {
+    "duracao_s": 2100.0,
+    "pace_s": 110.3,
+    "pace_lider_s": 110.3,
+    "voltas_corrida_estimadas": 20,
+    "voltas_planejamento_pior_caso": 21,
+    "reserva_voltas": 1,
+    "volta_formacao": true,
+    "combustivel_recomendado_l": 70.3,
+    "energia_virtual_recomendada_pct": 85.2,
+    "consumo_l_por_volta": 3.3,
+    "ve_por_volta_pct": 4.0,
+    "fuel_ratio": 0.8,
+    "estimados": [],
+    "motivo": null,
+    "janela_pit_combustivel": {
+      "necessario": false,
+      "volta_mais_cedo": null,
+      "volta_mais_tarde": null,
+      "motivo": "autonomia chega ao fim da corrida"
+    }
+  },
+  "alertas_ativos": [
+    {
+      "id": "aproximacao",
+      "tipo": "aproximacao",
+      "grupo": "marcado",
+      "prioridade": "importante",
+      "severidade": "aviso",
+      "frase": "Gap para Piloto Marcado fechando 0,40s por volta.",
+      "mensagem": "Gap para Piloto Marcado fechando 0,40s por volta.",
+      "dados": {
+        "valor_s_por_volta": 0.4
+      },
+      "cooldown_s": 45.0,
+      "falar_agora": true,
+      "motivo_supressao": null
+    },
+    {
+      "id": "melhor_volta",
+      "tipo": "melhor_volta",
+      "grupo": "tempos_ritmo",
+      "prioridade": "info",
+      "severidade": "info",
+      "frase": "Sua melhor volta até aqui. Bom ritmo.",
+      "mensagem": "Sua melhor volta até aqui. Bom ritmo.",
+      "dados": {
+        "detalhe": "nova melhor volta: 110.300s"
+      },
+      "cooldown_s": 120.0,
+      "falar_agora": false,
+      "motivo_supressao": "info_suprimido_por_prioritario"
+    },
+    {
+      "id": "troca_posicao",
+      "tipo": "troca_posicao",
+      "grupo": "gap_posicao",
+      "prioridade": "info",
+      "severidade": "info",
+      "frase": "Posição mudou: posição 6 -> 5.",
+      "mensagem": "Posição mudou: posição 6 -> 5.",
+      "dados": {
+        "detalhe": "posição 6 -> 5"
+      },
+      "cooldown_s": 120.0,
+      "falar_agora": false,
+      "motivo_supressao": "info_suprimido_por_prioritario"
+    }
+  ],
+  "proxima_fala": {
+    "id": "aproximacao",
+    "grupo": "marcado",
+    "prioridade": "importante",
+    "frase": "Gap para Piloto Marcado fechando 0,40s por volta.",
+    "interromper": false,
+    "dados": {
+      "valor_s_por_volta": 0.4
+    }
+  },
+  "spotter": {
+    "disponivel": false,
+    "estado": "nao_disponivel",
+    "carros_esquerda": [],
+    "carros_direita": [],
+    "motivo": "fonte não expõe posição relativa (lateral/longitudinal) dos outros carros"
+  },
+  "jogador_marcado": {
+    "nome": "Piloto Marcado",
+    "numero": 7,
+    "posicao": 4,
+    "gap_s": 1.1999999999999993,
+    "relacao": "frente",
+    "nos_boxes": false,
+    "motivo": null
+  },
+  "ultimos_eventos": [
+    {
+      "tipo": "troca_posicao",
+      "detalhe": "posição 6 -> 5",
+      "horario": "2026-12-20T10:51:24+00:00"
+    },
+    {
+      "tipo": "volta_completada",
+      "detalhe": "volta 12 iniciada",
+      "horario": "2026-12-20T10:51:24+00:00"
+    },
+    {
+      "tipo": "melhor_volta",
+      "detalhe": "nova melhor volta: 110.300s",
+      "horario": "2026-12-20T10:51:24+00:00"
+    }
+  ],
+  "nao_disponivel": [
+    "bandeira",
+    "bandeiras_setor",
+    "safety_car",
+    "fcy",
+    "penalidades",
+    "incidentes",
+    "spotter"
+  ],
+  "fontes": {
+    "resumo_json": {
+      "caminho": "../dados/resumo.json",
+      "ok": true,
+      "erro": null
+    },
+    "pyLMUSharedMemory": {
+      "usada": false,
+      "disponivel": true,
+      "origem": "vendor local (engenheiro-ia/vendor)",
+      "motivo": "biblioteca local ok; a leitura da memória é do coletor principal e vem no resumo.json"
+    }
+  },
+  "erros": [],
+  "dados_velhos": false,
+  "numero_de_carros": 6,
+  "clima": {
+    "condicao": "seco"
+  },
+  "_comentario": "Saída de exemplo do PitWall LMU gerada com dados simulados (teste_engenheiro.py). Não é uma corrida real."
+}

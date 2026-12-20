@@ -1,0 +1,20 @@
+# Arquivos locais/gerados do PitWall LMU — fora do zip compartilhável
+config.json
+engenheiro.json
+historico.json
+eventos.jsonl
+engenheiro_status.json
+alertas_estado.json
+parar.flag
+__pycache__/
+*.pyc
+ligacao_status.json
+ligacao_parar.flag
+ponte/
+sessoes/
+audios/
+status_tudo.txt
+painel_status.json
+engenheiro.lock
+ligacao.lock
+*.lock
