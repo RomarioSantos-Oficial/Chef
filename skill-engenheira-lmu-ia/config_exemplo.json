@@ -1,0 +1,99 @@
+{
+  "_comentario": "Copie para config.json e ajuste. Valores de estrategia sao EXEMPLO (corrida de 35 min, pace 1:50.3); troque pelos numeros do piloto em cada pista/carro. Sem config.json, o coletor usa este exemplo.",
+  "alertas": {
+    "aproximacao_s_por_volta": 0.3,
+    "avisar_pit_marcado": true,
+    "gap_abaixo_s": 2.0,
+    "gap_acima_s": 10.0
+  },
+  "alertas_condicao": {
+    "_comentario": "Limites de dano/condição do carro. Ajuste por carro/classe; só alerta sobre o que a fonte expõe.",
+    "combustivel_voltas_abaixo": 3,
+    "dano_acima_pct": 20,
+    "desgaste_acima_pct": 70,
+    "energia_voltas_abaixo": 3,
+    "freio_temp_max_c": 750,
+    "motor_agua_max_c": 110,
+    "motor_oleo_max_c": 135,
+    "pneu_temp_max_c": 115,
+    "pneu_temp_min_c": 70
+  },
+  "alertas_voz": {
+    "habilitado": true,
+    "grupos": {
+      "bandeiras": true,
+      "clima": true,
+      "combustivel_energia": true,
+      "danos_condicao": true,
+      "gap_posicao": true,
+      "marcado": true,
+      "multiclasse": true,
+      "penalidades": true,
+      "pit": true,
+      "pneus": true,
+      "sessao": true,
+      "spotter": true,
+      "tempos_ritmo": true,
+      "limites_pista": true
+    },
+    "cooldowns_s": {
+      "critico": 15,
+      "importante": 45,
+      "info": 120,
+      "por_grupo": {
+        "spotter": 4
+      }
+    },
+    "limiares": {
+      "_comentario": "setor_lento_acima_s: avisa setor acima da sua melhor marca do setor por mais que isso (s). travamento_*: só avisa travamento de pneu com velocidade mínima (km/h), pedal de freio mínimo (0 a 1) e escorregamento mínimo da roda (fração) — os três juntos, para não avisar em manobra lenta nem com freio leve; só funciona se a fonte expuser velocidade da roda/escorregamento.",
+      "bateria_abaixo_pct": 20,
+      "gap_perto_s": 1.0,
+      "gap_tras_aproximando_s": 2.0,
+      "multiclasse_gap_s": 3.0,
+      "setor_lento_acima_s": 0.25,
+      "travamento_escorregamento_min": 0.65,
+      "travamento_freio_min": 0.25,
+      "travamento_velocidade_min_kmh": 40,
+      "volta_lenta_acima_s": 2.0,
+      "limites_pista_restantes_alerta": 1
+    },
+    "so_criticos_interrompem": true,
+    "spotter": {
+      "_comentario": "Carro ao lado: lateral entre lateral_min_m e lateral_max_m, longitudinal até longitudinal_max_m. Só funciona se a fonte expuser posição relativa; senão fica nao_disponivel.",
+      "habilitado": true,
+      "lateral_max_m": 4.5,
+      "lateral_min_m": 0.8,
+      "longitudinal_max_m": 5.5
+    },
+    "suprimir_info_apos_critico_ou_importante_s": 20
+  },
+  "estrategia": {
+    "consumo_l_por_volta": 3.3,
+    "duracao_min": 35,
+    "fuel_ratio": 0.8,
+    "pace_lider_s": null,
+    "pace_s": 110.3,
+    "reserva_voltas": 1,
+    "ve_por_volta_pct": 4.0,
+    "volta_formacao": true
+  },
+  "fontes": {
+    "_comentario": "resumo_caminho null = dados/resumo.json deste pacote. caminho_vendor null = vendor/ local (pyLMUSharedMemory, MIT). Memoria compartilhada requer Settings > Gameplay > Enable Plugins ON no jogo.",
+    "caminho_vendor": null,
+    "resumo_caminho": null,
+    "usar_pyLMUSharedMemory": true
+  },
+  "jogador_marcado": {
+    "nome": null,
+    "numero": null
+  },
+  "piloto": {
+    "_comentario": "apelido opcional: como a IA chama o piloto. Sem apelido, usa o nome capturado da sessao.",
+    "apelido": null
+  },
+  "piloto_nome": "",
+  "voz": {
+    "_comentario": "nome_para_chamar: a IA so responde por voz quando chamada por este nome (ou por push-to-talk). Troque pelo nome combinado com o piloto.",
+    "nome_para_chamar": "Engenheira"
+  }
+}
